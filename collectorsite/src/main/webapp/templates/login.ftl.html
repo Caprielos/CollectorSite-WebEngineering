@@ -1,0 +1,66 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+
+<div id="contenuto">
+    <section class="hero">
+        <div class="hero-body">
+            <div class="container has-text-centered">
+                <div class="column is-half is-offset-one-quarter">
+                    <h3 class="title has-text-black">Login</h3>
+                    <hr class="login-hr">
+                    <p class="subtitle has-text-black">Entra per utilizzare tutte le funzioni del sito.</p>
+                    <div class="box">
+                        <form method="post" action="login" name="login">
+                            <#if (referrer??)>
+                                <input name="referrer" type="hidden" value="${referrer}"/>
+                            </#if>
+                        <h3><p style="color: red;">${error}</p></h3>
+                            <div class="field">
+                                <div class="control">
+                                    <p class="control has-icons-left has-icons-right">
+                                        <input class="input is-large is-rounded" type="text" placeholder="Username" autofocus="" name="username">
+                                            <span class="icon is-small is-left">
+                                                <i class="fa-regular fa-user"></i>
+                                            </span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!--PASSWORD FIELD-->
+                            <div class="field">
+                                <div class="control">
+                                    <p class="control has-icons-left has-icons-right">
+                                        <input class="input is-large is-rounded" type="password" placeholder="Password" name="password">
+                                        <span class="icon is-small is-left">
+                                            <i class="fa-light fa-key"></i>
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label class="checkbox">
+                                    <input type="checkbox">
+                                    Remember me
+                                </label>
+                            </div>
+                            <button type="submit" value="login" name="login" class="button is-block is-success is-large is-fullwidth">Login <i class="fa fa-sign-in" aria-hidden="true"></i></button>
+                        </form>
+                    </div>
+                    <p class="has-text-grey">
+                        <a href="register" id="registrati">Registrati</a> &nbsp;·&nbsp;
+                        <a href="../">Passowrd dimenticata?</a> &nbsp;·&nbsp;
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<script>
+$(document).ready(function(){
+    $("#registrati").on('click', function(e){
+        e.preventDefault();
+        $("#contenuto").hide().load("register .hero").fadeIn('1000'); //così carica la servlet ma solo il contenuto del body, BIG BRAIN HERE -kama
+    })
+});
+</script>

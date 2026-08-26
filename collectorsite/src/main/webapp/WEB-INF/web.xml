@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+
+    <context-param>
+        <param-name>data.source</param-name>
+        <!-- qui configuriamo in nome della data source da usare nel codice -->
+        <param-value>jdbc/collectorsite</param-value>
+    </context-param>
+    <context-param>
+        <param-name>view.outline_template</param-name>
+        <param-value>outline.ftl.html</param-value>
+    </context-param>
+    <servlet>
+        <servlet-name>Uploader</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.UploadServlet</servlet-class>
+        <multipart-config>
+            <!--
+            <location>/tmp</location> temporary files location (DEF: "") -->
+            <max-file-size>20848820</max-file-size>
+            <!-- max size of accepted uploads (DEF: unlimited!) -->
+            <max-request-size>418018841</max-request-size>
+            <!-- max size of multipart requests (may contain more files or data) (DEF: unlimited!) -->
+            <!-- <file-size-threshold>1048576</file-size-threshold> max size of files to hold in memory (without writing to temporary disk file) (DEF: 0) -->
+        </multipart-config>
+    </servlet>
+    <!-- Associo i controller-->
+    <!--HOME SERVLET-->
+    <servlet>
+        <servlet-name>Home</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.Home</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Uploader</servlet-name>
+        <url-pattern>/upload</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>Home</servlet-name>
+        <url-pattern>/home</url-pattern>
+    </servlet-mapping>
+    <!--LOGIN SERVLET-->
+    <servlet>
+        <servlet-name>Login</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.Login</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Login</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+    <!--REGISTER SERVLET-->
+    <servlet>
+        <servlet-name>Register</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.Register</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Register</servlet-name>
+        <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AJAXHandler</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.AJAXHandler</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AJAXHandler</servlet-name>
+        <url-pattern>/AJAXHandler</url-pattern>
+    </servlet-mapping>
+    <!--PROFILE SERVLET-->
+    <servlet>
+        <servlet-name>Profile</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.Profile</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Profile</servlet-name>
+        <url-pattern>/profile</url-pattern>
+    </servlet-mapping>
+    <!--COLLECTIONLIST SERVLET-->
+    <servlet>
+        <servlet-name>CollectionsList</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.CollectionsList</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CollectionsList</servlet-name>
+        <url-pattern>/collectionslist</url-pattern>
+    </servlet-mapping>
+    <!--CREATE COLLECTION SERVLET-->
+    <servlet>
+        <servlet-name>CreateCollections</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.CreateCollections</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CreateCollections</servlet-name>
+        <url-pattern>/createCollections</url-pattern>
+    </servlet-mapping>
+    <!--DISCHI LIST SERVLET-->
+    <servlet>
+        <servlet-name>DischiList</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.DischiList</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DischiList</servlet-name>
+        <url-pattern>/dischilist</url-pattern>
+    </servlet-mapping>
+    <!--CREATE DISCO SERVLET-->
+    <servlet>
+        <servlet-name>CreateDisco</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.CreateDisco</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CreateDisco</servlet-name>
+        <url-pattern>/createDisco</url-pattern>
+    </servlet-mapping>
+    <!--TRACCE LIST SERVLET-->
+    <servlet>
+        <servlet-name>TracceList</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.TracceList</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TracceList</servlet-name>
+        <url-pattern>/traccelist</url-pattern>
+    </servlet-mapping>
+
+    <!-- SEARCH SERVLET-->
+    <servlet>
+        <servlet-name>Search</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.SearchBar</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Search</servlet-name>
+        <url-pattern>/search</url-pattern>
+    </servlet-mapping>
+    <!--LOGOUT SERVLET-->
+    <servlet>
+        <servlet-name>Logout</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.Logout</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Logout</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+    <!--DISCO SERVLET-->
+    <servlet>
+        <servlet-name>Disco</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.DiscoInf</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Disco</servlet-name>
+        <url-pattern>/disco</url-pattern>
+    </servlet-mapping>
+    <!--ARTISTAINFO SERVLET-->
+    <servlet>
+        <servlet-name>ArtistaInfo</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.ArtistInfo</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ArtistaInfo</servlet-name>
+        <url-pattern>/artistainfo</url-pattern>
+    </servlet-mapping>
+    <!--STATISTICHE SERVLET-->
+    <servlet>
+        <servlet-name>Statistiche</servlet-name>
+        <servlet-class>com.tortuga.collectorsite.controller.Statistiche</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Statistiche</servlet-name>
+        <url-pattern>/statistiche</url-pattern>
+    </servlet-mapping>
+
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+    <!-- File usato come home-->
+    <welcome-file-list>
+        <welcome-file>home</welcome-file>
+    </welcome-file-list>
+
+    <resource-ref>
+        <res-ref-name>jdbc/collectorsite</res-ref-name>
+        <res-type>javax.sql.DataSource</res-type>
+        <res-auth>Container</res-auth>
+        <res-sharing-scope>Shareable</res-sharing-scope>
+    </resource-ref>
+</web-app>

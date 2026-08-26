@@ -1,0 +1,239 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+<div id="contenuto">
+    <section class="hero">
+        <div class="hero-body">
+
+
+
+            <h2 class="title is-2 has-text-black">Risultati per: ${searchterm}</h2>
+            <div class="container is-fluid mt-6">
+                <!-- Nav tabs -->
+                <input class="fakebtn" type="radio" id="pic" name="nav-tab" checked value="a">
+
+                <input class="fakebtn" type="radio" id="video" name="nav-tab" value="b">
+
+                <input class="fakebtn" type="radio" id="music" name="nav-tab" value="c">
+
+            <div class="tabs is-toggle is-toggle-rounded">
+                <ul>
+                    <li class="is-active" id="labelGenerale"><label for="pic"><a>Generale</a></label></li>
+                    <li class="" id="labelUtenti"><label for="video"><a>Utenti</a></label></li>
+                    <li class="" id="labelCollezioni"><label for="music"><a>Collezioni</a></label></li>
+                </ul>
+            </div>
+
+            <!-- Tab panes -->
+            <div class="tab-content">
+                <div class="tab-pane content-pic">
+                    <!--            GENERALE           -->
+
+                    <#if artisti??>
+                    <div class="container is-fluid">
+                        <h3 class="title is-3 has-text-black">Artisti:</h3> <br>
+
+                        <div class="columns is-desktop is-multiline ">
+                            <#list artisti as artista>
+                            <div class="column is-one-quarter-desktop">
+                                <div class="card">
+                                    <a href="artistainfo?id_artista=${artista.getKey()}">
+                                    <div class="card-content">
+                                        <div class="media">
+                                            <div class="media-left">
+                                                <figure class="image is-128x128">
+                                                    <img src="https://bulma.io/images/placeholders/96x96.png" alt="Placeholder image">
+                                                </figure>
+                                            </div>
+                                            <div class="media-content">
+                                            </div>
+                                        </div>
+
+                                        <div class="content">
+                                            <#if artista.nomearte??>
+                                            <p class="title is-4">${artista.nomearte}</p>
+                                        </#if>
+                                        <#if artista.nome?? && artista.cognome??>
+                                            <p class="title is-4">${artista.nome} ${artista.cognome}</p>
+                                        </#if>
+                                        </div>
+                                    </div>
+                                    </a>
+                                </div>
+                            </div>
+                            </#list>
+                                        </div>
+                                    </div>
+                                </#if>
+
+                                <#if dischi??>
+                                <div class="container is-fluid mt-6">
+                                    <h3 class="title is-3 has-text-black">Dischi:</h3> <br>
+
+                                    <div class="columns is-desktop is-multiline ">
+                                        <#list dischi as disco>
+                                        <div class="column is-one-fifth-desktop">
+                                            <div class="card">
+                                                <a href="disco?id_disco=${disco.getKey()}">
+                                                <div class="card-content">
+                                                    <div class="media">
+                                                        <div class="media-left">
+                                                            <figure class="image is-128x128">
+                                                                <img src="${disco.getCopertina()}" alt="Placeholder image">
+                                                            </figure>
+                                                        </div>
+                                                        <div class="media-content">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="content">
+                                                        <p class="title is-4">${disco.titolo}</p>
+                                                        <p class="title is-4">${disco.getArtist().getNomearte()}</p>
+                                                    </div>
+                                                </div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </#list>
+                                </div>
+                            </div>
+                            </#if>
+
+                            <#if tracce??>
+                            <div class="container is-fluid mt-6">
+                                <h3 class="title is-3 has-text-black">Tracce:</h3> <br>
+
+                                <#list tracce as traccia>
+                                <div class="box">
+                                    <p class="title is-5">${traccia.titolo}</p>
+                                    <p class="subtitle">
+                                        <#list traccia.getMusicisti() as m>
+                                        ${m.getNomearte()}
+                                    </#list>
+                                    - ${traccia.getDurataString()} min
+                                    </p>
+                                </div>
+                            </#list>
+                            </div>
+                            </#if>
+
+
+                    <!--          FINE GENERALE        -->
+                </div>
+
+                    <!--           UTENTI            -->
+                <div class="tab-pane content-video">
+
+                    <#if utenti??>
+                    <div class="container is-fluid mt-6">
+                        <h3 class="title is-3 has-text-black">Utenti:</h3> <br>
+
+                        <div class="columns is-desktop is-multiline ">
+                            <#list utenti as utente>
+                            <div class="column is-one-fifth-desktop">
+                                <div class="card">
+                                    <a href="profile?id_utente=${utente.getKey()}">
+                                        <div class="card-content">
+                                            <div class="media">
+                                                <div class="media-left">
+                                                    <figure class="image is-128x128">
+                                                        <img src="${utente.getPic()}" alt="Profile pic">
+                                                    </figure>
+                                                </div>
+                                                <div class="media-content">
+                                                </div>
+                                            </div>
+
+                                            <div class="content">
+                                                <p class="title is-4">${utente.getUsername()}</p>
+                                                <p class="title is-4">${utente.getNome()} ${utente.getCognome()}</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </#list>
+                    </div>
+                    </div>
+
+                    <#else>
+                    <h3 class="title is-4 has-text-black">Nessun utente trovato</h3> <br>
+                    </#if>
+                </div>
+
+                    <!--        FINE UTENTI          -->
+
+                    <!--          COLLEZIONI           -->
+            <#if collezioni??>
+            <div class="tab-pane content-music">
+            <div class="container is-fluid">
+                <h3 class="title is-3 has-text-black">Collezioni:</h3> <br>
+
+                <div class="horizontal-scroll-wrapper">
+                    <div class="horizontal-body">
+                        <div class="columns is-desktop">
+                            <#list collezioni as collezione>
+
+                            <div class="column is-one-quarter-desktop">
+                                <div class="card">
+                                    <a href="dischilist?id=${collezione.getKey()}">
+                                        <div class="card-content">
+                                            <div class="content">
+                                                <p class="title is-4">${collezione.nome}</p>
+                                                <a href="profile?id_utente=${collezione.getUtente().getKey()}">
+                                                    <p class="title is-6">Di: ${collezione.getUtente().getUsername()}</p>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            </#list>
+                        </div>
+                    </div>
+                </div>
+            </div></div>
+            </#if>
+                <#if collezioniCondivise??>
+                <div class="tab-pane content-music mt-6">
+                    <div class="container is-fluid">
+                        <h3 class="title is-3 has-text-black">Collezioni condivise:</h3> <br>
+
+                        <div class="horizontal-scroll-wrapper">
+                            <div class="horizontal-body">
+                                <div class="columns is-desktop">
+                                    <#list collezioniCondivise as collezioneCondivisa>
+
+                                    <div class="column is-one-quarter-desktop">
+                                        <div class="card">
+                                            <div class="card-content">
+                                                <div class="content">
+                                                    <p class="title is-4">${collezioneCondivisa.nome}</p>
+                                                    <p class="title is-6">Condivisa da: ${collezioneCondivisa.getUtente().getUsername()}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </#list>
+                            </div>
+                        </div>
+                    </div>
+                </div></div>
+                </#if>
+                                    <!--    FINE COLLEZIONI    -->
+                        </div>
+                        </div>
+
+
+
+
+
+
+
+
+
+
+            <!-- collection list -->
+
+        </div>
+    </section>
+</div>

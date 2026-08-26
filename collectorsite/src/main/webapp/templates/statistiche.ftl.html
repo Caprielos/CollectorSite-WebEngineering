@@ -1,0 +1,114 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+
+<div id="contenuto">
+    <section class="hero is-primary">
+        <div class="hero-body">
+            <div class="container has-text-centered">
+                <div class="column is-half is-offset-one-quarter">
+                    <h3 class="title has-text-white">Statistiche</h3>
+            </div>
+        </div>
+</div>
+</section>
+
+    <div class="container has-text-centered">
+        <div class="columns is-vcentered">
+            <div class="column is-4">
+                    <div class="card">
+                        <div class="card-content ">
+                            <h3 class="title is-4">Artisti più visti</h3>
+                            <div class="content">
+                                <table class="table-profile">
+                                    <tbody>
+                                    <tr>
+                                        <th>Nome d'arte</th>
+                                        <th>Click</th>
+                                    </tr>
+                                    <#if artisti??>
+                                    <#list artisti as k, v>
+                                    <tr>
+                                        <td>
+                                            ${k}
+                                        </td>
+                                        <td> ${v} </td>
+                                    </tr>
+                                    </#list>
+                                </#if>
+                                </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                </div>
+            </div>
+
+
+            <div class="column is-4">
+
+                <div class="column">
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="title is-4">Le tue collezioni più viste</h3>
+                            <div class="content">
+                                <table class="table-profile">
+                                    <tbody>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Click</th>
+                                    </tr>
+                                    <#if myColl??>
+                                    <#list myColl as k, v>
+                                    <tr>
+                                        <td>
+                                            ${k.getNome()}
+                                        </td>
+                                        <td> ${v} </td>
+                                    </tr>
+                                    </#list>
+                                </#if>
+                                </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+    <div class="column is-4">
+
+        <div class="column">
+            <div class="card">
+                <div class="card-content">
+                    <h3 class="title is-4">Collezioni più viste</h3>
+                    <div class="content">
+                        <table class="table-profile">
+                            <tbody>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Click</th>
+                            </tr>
+                            <#if collezioni??>
+                            <#list collezioni as k, v>
+                            <tr>
+                                <td>
+                                        ${k}
+                                </td>
+                                <td> ${v} </td>
+                            </tr>
+                            </#list>
+                        </#if>
+                        </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+    </div>

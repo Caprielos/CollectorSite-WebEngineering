@@ -1,0 +1,809 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+
+<script type="text/javascript">
+
+    function artistHTML(i){
+        if (i < 0)
+            i = ""
+        else
+            i += 1
+
+        return "<div>" +
+            "       <div class=\"field\" style=\"margin-top: 3%\">" +
+            "           <label style=\"float: left;\">Membro " + i + " </label>" +
+            "           <div class=\"control\"></div>" +
+            "       </div>" +
+            "        <div class=\"field\">\n" +
+            "            <label class=\"label\">Nome</label>\n" +
+            "            <div class=\"control\">\n" +
+            "                <input class=\"input step_4\" style=\"\" type=\"text\" placeholder=\"Inserire qui\">\n" +
+            "            </div>\n" +
+            "        </div>\n" +
+            "        <div class=\"field\">\n" +
+            "            <label class=\"label\">Cognome</label>\n" +
+            "            <div class=\"control\">\n" +
+            "                <input class=\"input step_4\" style=\"\" type=\"text\" placeholder=\"Inserire qui\">\n" +
+            "            </div>\n" +
+            "        </div>\n" +
+            "        <div class=\"field\">\n" +
+            "            <label class=\"label\">Nome Arte</label>\n" +
+            "            <div class=\"control\">\n" +
+            "                <input class=\"input step_4\" style=\"\" type=\"text\" placeholder=\"Inserire qui\">\n" +
+            "            </div>\n" +
+            "        </div>\n" +
+            "        <div class=\"field\">\n" +
+            "            <label class=\"label\">Genere</label>\n" +
+            "            <div class=\"control\">\n" +
+            "                <div class=\"select\" style=\"width: 200%;\">\n" +
+            "                    <select class=\"step_4\" style=\"width: inherit;\">\n" +
+            " <option></option>" +
+            "<#if genere??>" +
+            "      <#list genere as v>" +
+            "   <option>${v}</option>" +
+            "</#list>" +
+            "</#if>" +
+            "                    </select>\n" +
+            "                </div>\n" +
+            "            </div>\n" +
+            "        </div>\n" +
+            "        <div class=\"field\">\n" +
+            "            <label class=\"label\">Ruolo</label>\n" +
+            "            <div class=\"control\">\n" +
+            "                <div class=\"select\" style=\"width: 200%;\">\n" +
+            "                    <select class=\"step_4\" style=\"width: inherit;\">" +
+            "                        <option></option>\n" +
+            "                        <#if ruolo??>" +
+            "      <#list ruolo as v>" +
+            "   <option>${v}</option>" +
+            "</#list>" +
+            "</#if>" +
+            "                    </select>" +
+            "                </div>\n" +
+            "            </div>\n" +
+            "        </div>\n" +
+            "    </div>";
+    }
+
+    function aggiungiFieldArtista(n_righe) {
+        var numero_righe = n_righe.value;
+        var box = document.getElementById('box_righe');
+        if (isNaN(numero_righe) == true) {
+            box.innerHTML = '';
+        } else {
+            var righe = "";
+            // Inserisco una riga ad ogni ciclo
+            for (i = 0; i < numero_righe; i++) {
+                righe = righe + artistHTML(i);
+            }
+            box.innerHTML = righe;
+        }
+    }
+
+
+
+    function aggiungiFieldTracce(n_righe) {
+        var numero_righe = n_righe.value;
+        var box = document.getElementById('box_righe1');
+        if (isNaN(numero_righe) == true) {
+            box.innerHTML = '';
+        } else {
+            var righe = "";
+            // Inserisco una riga ad ogni ciclo
+            for (i = 0; i < numero_righe; i++) {
+                righe = righe + "" +
+                    "<div class='box-track'>" +
+                    "       <div class=\"field\" style=\"margin-top: 3%\">" +
+                    "           <label style=\"float: left;\">Traccia " + (i + 1) + " </label>" +
+                    "           <div class=\"control\"></div>" +
+                    "       </div>" +
+                    "        <div class=\"field\">\n" +
+                    "            <label class=\"label\">Titolo</label>\n" +
+                    "            <div class=\"control\">\n" +
+                    "                <div class=\"file has-name is-fullwidth\">" +
+                    "                   <input class=\"input step_5\" style=\"margin-right: 3%\" type=\"text\" placeholder=\"Inserire qui\">\n" +
+                    "                   <a class=\"ifeat button is-success\">Aggiungi featuring</a>\n" +
+                    "               </div>\n" +
+                    "            </div>\n" +
+                    "        </div>\n" +
+                    "        <div class=\"field feats\" hidden>\n" +
+                    "            <label class=\"label\">Feats</label>\n" +
+                    "            <div class=\"control\">\n" +
+                    "                <input class=\"input feats-text\" style=\"\" type=\"text\" readonly>\n" +
+                    "            </div>\n" +
+                    "        </div>\n" +
+                    "        <div class=\"field\">\n" +
+                    "            <label class=\"label\">Durata</label>\n" +
+                    "            <div class=\"control\">\n" +
+                    "                <input class=\"input step_5\" style=\"\" type=\"text\" placeholder=\"Inserire qui\">\n" +
+                    "            </div>\n" +
+                    "        </div>\n" +
+                    "        <div class=\"field\">\n" +
+                    "            <label class=\"label\">Genere</label>\n" +
+                    "            <div class=\"control\">\n" +
+                    "                <div class=\"select\" style=\"width: 200%;\">\n" +
+                    "                    <select class=\"step_5\" style=\"width: inherit;\">" +
+                    " <option></option>" +
+                    "<#if genere??>" +
+                    "      <#list genere as v>" +
+                    "   <option>${v}</option>" +
+                    "</#list>" +
+                    "</#if>" +
+                    "</select>" +
+                    "                </div>\n" +
+                    "            </div>\n" +
+                    "        </div>" +
+                    "</div>";
+            }
+            box.innerHTML = righe;
+        }
+
+        bindFeats();
+    }
+
+</script>
+
+<div class="container has-text-centered">
+    <div class="column is-half is-offset-one-quarter">
+
+        <div id="mainform">
+
+            <div id="step1">
+
+                <div class="field">
+                    <p>Inserisci i dati del disco</p>
+                </div>
+                <div class="field">
+                    <label class="label">Titolo</label>
+                    <div class="control">
+                        <div class="file has-name is-fullwidth">
+                            <input class="input step_1" id="titolodisco" style="margin-right: 3%" type="text" placeholder="Inserire qui">
+                            <a id="checkdisco" class="button is-success">Controlla esistenza</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="field">
+                    <label class="label">Durata</label>
+                    <div class="control">
+                        <input class="input step_1" id="duratadisco" type="text" placeholder="Inserire qui">
+                    </div>
+                </div>
+
+
+                <div class="field">
+                    <label class="label">Anno</label>
+                    <div class="control">
+                        <input class="input step_1" id="annodisco" type="text" placeholder="Inserire qui">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label">Barcode</label>
+                    <div class="control">
+                        <input class="input step_1" id="bcdisco" type="text" placeholder="Inserire qui">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label">Genere</label>
+                    <div class="control">
+                        <div class="select" style="width: 200%;">
+                            <select class="step_1" id="generedisco" style="width: inherit;">
+                                <option></option>
+                                <#if genere??>
+                                <#list genere as v>
+                                <option>${v}</option>
+                            </#list>
+                        </#if>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">Copertina</label>
+                <div class="file has-name is-fullwidth">
+                    <form id="copertinaForm" method='post' action='upload' enctype='multipart/form-data'>
+                        <label class="custom-file-upload">
+                            <input id="copertina" type='file' name='filetoupload'/>
+                            Sfoglia
+                        </label>
+                        <label id="copertinaLabel" class=""></label>
+                        <input id="copertinaBtn" type='submit' name="submit" class="button" value="upload">
+                    </form>
+                </div>
+            </div>
+
+
+            <div class="field">
+                <label class="label">Retro</label>
+                <div class="file has-name is-fullwidth">
+                    <form id="retroForm" method='post' action='upload' enctype='multipart/form-data'>
+                        <label class="custom-file-upload">
+                            <input id="retro" type='file' name='filetoupload'/>
+                            Sfoglia
+                        </label>
+                        <label id="retroLabel" class=""></label>
+                        <input id="retroBtn" type='submit' name="submit" class="button" value="upload">
+                    </form>
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">Libretto</label>
+                <div class="file has-name is-fullwidth">
+                    <form id="librettoForm" method='post' action='upload' enctype='multipart/form-data'>
+                        <label class="custom-file-upload">
+                            <input id="libretto" type='file' name='filetoupload'/>
+                            Sfoglia
+                        </label>
+                        <label id="librettoLabel" class=""></label>
+                        <input id="librettoBtn" type='submit' name="submit" class="button" value="upload">
+                    </form>
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">Numero di copie possedute</label>
+                <div class="control">
+                    <input class="input step_1" style="" type="text" placeholder="Inserire qui">
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">Valore</label>
+                <div class="control">
+                    <input class="input step_1" style="" type="text" placeholder="Inserire qui">
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">Commento</label>
+                <div class="control">
+                    <input class="input step_1" style="" type="text" placeholder="Inserire qui">
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">Stato</label>
+                <div class="control">
+                    <div class="select" style="width: 200%;">
+                        <select class="step_1" style="width: inherit;">
+                            <option></option>
+                            <option>Ottimo</option>
+                            <option>Buono</option>
+                            <option>Accettabile</option>
+                            <option>Rovinato</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+
+
+
+
+
+    <div id="step2" hidden>
+        <div class="field">
+            <p>Inserisci la casa discografica</p>
+        </div>
+        <div class="field">
+            <label class="label">Nome</label>
+            <div class="control">
+                <input class="input step_2" id="casadisco" style="" type="text" placeholder="Inserire qui">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Logo</label>
+            <div class="file has-name is-fullwidth">
+                <form id="logoForm" method='post' action='upload' enctype='multipart/form-data'>
+                    <label class="custom-file-upload">
+                        <input id="logo" type='file' name='filetoupload'/>
+                        Sfoglia
+                    </label>
+                    <label id="logoLabel" class=""></label>
+                    <input id="logoBtn" type='submit' name="submit" class="button" value="upload">
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <div id="step3" hidden>
+        <div class="field">
+            <p>Inserisci i dati della band</p>
+        </div>
+        <div class="field">
+            <label class="label">Nome</label>
+            <div class="control">
+                <input class="input step_3" id="banddisco" style="" type="text" placeholder="Inserire qui">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Genere</label>
+            <div class="control">
+                <div class="select" style="width: 200%;">
+                    <select id="genereband" class="step_3" style="width: inherit;">
+                        <option></option>
+                        <#if genere??>
+                        <#list genere as v>
+                        <option>${v}</option>
+                    </#list>
+                </#if>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="step4" hidden>
+    <div class="field">
+        <label class="label">Da quanti membri è composta la tua band?</label>
+        <div class="control">
+            <input class="input" type="text" onkeyup="aggiungiFieldArtista(this)"/>
+        </div>
+    </div>
+
+    <span id='box_righe'>
+
+                </span>
+</div>
+
+<div id="step5" hidden>
+    <div class="field">
+        <label class="label">Da quante tracce è composto il disco?</label>
+        <div class="control">
+            <input class="input" type="text" onkeyup="aggiungiFieldTracce(this)"/>
+        </div>
+    </div>
+
+    <span id='box_righe1'>
+
+                </span>
+</div>
+
+<div class="field" style="margin-bottom: 10%; margin-top: 5%">
+    <a id="backer" class="button is-half is-warning">Indietro</a>
+    <a id="switcher" class="button is-half is-success">Avanti</a>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+    let u1, u2, u3, u4;
+
+
+    $(document).ready(function () {
+        $('#backer').css("display", "none");
+    })
+
+    $( '#copertinaForm' ).submit( function( e ) {
+        $.ajax( {
+            url: 'upload',
+            type: 'POST',
+            data: new FormData( this ),
+            processData: false,
+            contentType: false
+        }).done(function (response){
+            if (response !== 'error'){
+                u1 = response.substring(response.lastIndexOf('/') + 1);
+                $('#copertinaBtn').addClass('is-success')
+                $('#copertinaBtn').val('uploaded')
+            }
+            else $('#copertinaBtn').addClass('is-error')
+
+        });
+        e.preventDefault();
+    });
+
+    $( '#retroForm' ).submit( function( e ) {
+        $.ajax( {
+            url: 'upload',
+            type: 'POST',
+            data: new FormData( this ),
+            processData: false,
+            contentType: false
+        }).done(function (response){
+            if (response !== 'error'){
+                u2 = response.substring(response.lastIndexOf('/') + 1);
+                $('#retroBtn').addClass('is-success')
+                $('#retroBtn').val('uploaded')
+            }
+            else $('#retroBtn').addClass('is-error')
+
+        });
+        e.preventDefault();
+    });
+
+    $( '#librettoForm' ).submit( function( e ) {
+        $.ajax( {
+            url: 'upload',
+            type: 'POST',
+            data: new FormData( this ),
+            processData: false,
+            contentType: false
+        }).done(function (response){
+            if (response !== 'error'){
+                u3 = response.substring(response.lastIndexOf('/') + 1);
+                $('#librettoBtn').addClass('is-success')
+                $('#librettoBtn').val('uploaded')
+            }
+            else $('#librettoBtn').addClass('is-error')
+
+        });
+        e.preventDefault();
+    });
+
+    $( '#logoForm' ).submit( function( e ) {
+        $.ajax( {
+            url: 'upload',
+            type: 'POST',
+            data: new FormData( this ),
+            processData: false,
+            contentType: false
+        }).done(function (response){
+            if (response !== 'error'){
+                u4 = response.substring(response.lastIndexOf('/') + 1);
+                $('#logoBtn').addClass('is-success')
+                $('#logoBtn').val('uploaded')
+            }
+            else $('#logoBtn').addClass('is-error')
+
+        });
+        e.preventDefault();
+    });
+
+
+    $('#switcher').on("click", function () {
+
+        if ($('#switcher').text() === "Procedi")
+        {
+            let step1 = [];
+            let step2 = [];
+            let step3 = [];
+            let step4 = [];
+            let step5 = [];
+
+            $('.step_1').each(function(){
+                step1.push($(this).val())
+            })
+            step1.push(u1);
+            step1.push(u2);
+            step1.push(u3);
+            console.log(step1);
+            step1 = step1.join(',');
+
+            $('.step_2').each(function(){
+                step2.push($(this).val())
+            })
+            step2.push(u4);
+            console.log(step2);
+            step2 = step2.join(',');
+
+            $('.step_3').each(function(){
+                step3.push($(this).val())
+            })
+            console.log(step3);
+            step3 = step3.join(',');
+
+            $('.step_4').each(function(){
+                step4.push($(this).val())
+            })
+            console.log(step4);
+            step4 = step4.join(',');
+
+            $('.step_5').each(function(){
+                step5.push($(this).val())
+            })
+            console.log(step5);
+            step5 = step5.join(',');
+            console.log(step5);
+
+            let pc = "false";
+            if (step4.length === 0 && step5.length === 0){
+                pc = "true";
+            }
+
+            let feats = "";
+            for (var m in track_feat_assoc){
+                let tmp = []
+                tmp.push(m); //key aka id
+
+                for (var j in track_feat_assoc[m]){
+                    tmp.push(track_feat_assoc[m][j]);
+                }
+
+                feats += tmp.join(',');
+                feats += ':';
+            }
+            feats = feats.substring(0, feats.length -1);
+            console.log(feats)
+
+            $.ajax({
+                url: 'AJAXHandler',
+                method: 'POST',
+                data: {
+                    _type_ : "NEW-DISK",
+                    preconfig: pc,
+                    s1: step1,
+                    s2: step2,
+                    s3: step3,
+                    s4: step4,
+                    s5: step5,
+                    ft: feats,
+                    idc: window.location.href.split('?')[1].split('=')[1]
+                }
+            }).done(function (response) {
+                window.location.href = "dischilist?id=" + window.location.href.split('=')[1];
+            });
+        }
+        else {
+            if ($('#step1').prop("hidden") === false) {
+                $('#backer').css("display", "");
+                $('#step1').prop("hidden", true)
+                $('#step2').prop("hidden", false)
+                $('#step3').prop("hidden", true)
+                $('#step4').prop("hidden", true)
+                $('#step5').prop("hidden", true)
+
+            } else if ($('#step2').prop("hidden") === false) {
+                $('#step1').prop("hidden", true)
+                $('#step2').prop("hidden", true)
+                $('#step3').prop("hidden", false)
+                $('#step4').prop("hidden", true)
+                $('#step5').prop("hidden", true)
+
+
+            } else if ($('#step3').prop("hidden") === false) {
+                $('#step1').prop("hidden", true)
+                $('#step2').prop("hidden", true)
+                $('#step3').prop("hidden", true)
+                $('#step4').prop("hidden", false)
+                $('#step5').prop("hidden", true)
+
+            } else if ($('#step4').prop("hidden") === false) {
+                $('#step1').prop("hidden", true)
+                $('#step2').prop("hidden", true)
+                $('#step3').prop("hidden", true)
+                $('#step4').prop("hidden", true)
+                $('#step5').prop("hidden", false)
+                $('#switcher').text("Procedi");
+            }
+        }
+
+
+    })
+
+    $('#backer').on("click", function () {
+        if ($('#step5').prop("hidden") === false) {
+            $('#step1').prop("hidden", true)
+            $('#step2').prop("hidden", true)
+            $('#step3').prop("hidden", true)
+            $('#step4').prop("hidden", false)
+            $('#step5').prop("hidden", true)
+            $('#switcher').text("Avanti");
+
+        } else if ($('#step4').prop("hidden") === false) {
+            $('#step1').prop("hidden", true)
+            $('#step2').prop("hidden", true)
+            $('#step3').prop("hidden", false)
+            $('#step4').prop("hidden", true)
+            $('#step5').prop("hidden", true)
+
+        } else if ($('#step3').prop("hidden") === false) {
+            $('#step1').prop("hidden", true)
+            $('#step2').prop("hidden", false)
+            $('#step3').prop("hidden", true)
+            $('#step4').prop("hidden", true)
+            $('#step5').prop("hidden", true)
+
+        } else if ($('#step2').prop("hidden") === false) {
+            $('#step1').prop("hidden", false)
+            $('#step2').prop("hidden", true)
+            $('#step3').prop("hidden", true)
+            $('#step4').prop("hidden", true)
+            $('#step5').prop("hidden", true)
+            $('#backer').css("display", "none");
+
+        }
+    })
+
+
+    $('input:file').bind('change', function() {
+        $(this).parent().siblings().first().html($(this).val().split('\\')[2]);
+        $(this).parent().siblings().first().css("font-weight", "400");
+    })
+
+    /********************* AUTOCOMPLETE AREA ************************/
+    let j_array = [];
+
+    $('#checkdisco').on("click", function () {
+        let _text = $('#titolodisco').val();
+
+        $.ajax({
+            url: 'AJAXHandler',
+            method: 'POST',
+            data: {
+                _type_ : "FETCH-DISK",
+                param : _text
+            }
+        }).done(function (response) {
+            j_array = [];
+
+            response = response.slice(0, response.length - 1).split('%');
+
+            response.forEach(function (item) {
+                j_array.push(JSON.parse(item));
+            })
+
+            swal({
+                title: "Esistono già dei dischi con questo nome",
+                type: "question",
+                showCancelButton: true,
+                html: "<h3>Quale vuoi scegliere?</h3>" +
+                    "<p>"+ fill_swal() +"</p>"
+            })
+
+            bind_actions();
+
+        });
+    })
+
+    function bind_actions() {
+        $('.fill-event').each(function () {
+            $(this).on("click", function () {
+                fill_flieds($(this).find('p').text())
+                $('button.swal2-confirm.swal2-styled').click()
+            })
+        })
+    }
+
+
+    function fill_swal() {
+        let res = "";
+        j_array.forEach(function (item, index) {
+            res += "<h3 style='cursor: pointer; font-weight: 600' class='fill-event'>"+ item['titolo'] +"<p hidden>" + index + "</p></h3>\n"
+        })
+
+        return res;
+    }
+
+    function fill_flieds(index) {
+        u1 = j_array[index]['copertina'];
+        $('#copertinaBtn').addClass('is-success')
+        $('#copertinaBtn').val('uploaded')
+        $('#copertinaLabel').text(u1.split('/')[1])
+        $('#copertinaLabel').css("font-weight", "400");
+
+        u2 = j_array[index]['retro'];
+        $('#retroBtn').addClass('is-success')
+        $('#retroBtn').val('uploaded')
+        $('#retroLabel').text(u2.split('/')[1])
+        $('#retroLabel').css("font-weight", "400");
+
+        u3 = j_array[index]['libretto'];
+        $('#librettoBtn').addClass('is-success')
+        $('#librettoBtn').val('uploaded')
+        $('#librettoLabel').text(u3.split('/')[1])
+        $('#librettoLabel').css("font-weight", "400");
+
+        u4 = j_array[index]['casaDiscografica']['logo'];
+        $('#logoBtn').addClass('is-success')
+        $('#logoBtn').val('uploaded')
+        $('#logoLabel').text(u4.split('/')[1])
+        $('#logoLabel').css("font-weight", "400");
+
+        $('#titolodisco').val(j_array[index]['titolo']);
+        $('#duratadisco').val(j_array[index]['durata']);
+        $('#annodisco').val(j_array[index]['anno']);
+        $('#bcdisco').val(j_array[index]['barcode']);
+
+        $('#generedisco').val(j_array[index]['genere']);
+
+        $('#casadisco').val(j_array[index]['casaDiscografica']['nome']);
+
+        $('#banddisco').val(j_array[index]['band']['nome']);
+        $('#genereband').val(j_array[index]['band']['genere']);
+
+        $('#step2').prop("hidden", false)
+        $('#step3').prop("hidden", false)
+
+        $('#switcher').text("Procedi");
+    }
+
+
+    let track_feat_assoc = {}
+
+
+    function bindFeats() {
+        $('.ifeat').each(function (index) {
+            $(this).on("click", function () {
+                let dati = []
+
+                let _this = this;
+
+                swal({
+                    title: "Inserisci i dati dell'artista",
+                    type: "question",
+                    html: artistHTML(-1),
+                    showCancelButton: true
+                }).then(function () {
+                    $('.swal2-content').find('input.input.step_4').each(function (){
+                        dati.push($(this).val())
+
+                    })
+
+                    $('.swal2-content').find('select.step_4').each(function (){
+                        dati.push($(this).val())
+                    })
+
+                    const data = dati.join(',');
+
+                    $.ajax({
+                        url: 'AJAXHandler',
+                        method: 'POST',
+                        data: {
+                            _type_ : "ADD-FEATS",
+                            param : data
+                        }
+                    }).done(function (response) {
+                        if (response > 0){
+                            if (track_feat_assoc[index] == null)
+                                track_feat_assoc[index] = [];
+
+                            let arr = track_feat_assoc[index];
+                            arr.push(response);
+
+                            track_feat_assoc[index] = arr;
+
+                            console.log(track_feat_assoc);
+
+
+                            $(_this).parentsUntil('div.box-track').parent().first().find('div.feats').show()
+                            let val = $(_this).parentsUntil('div.box-track').parent().first().find('div.feats').find('input').val()
+                            if (val == "")
+                                val = dati[2];
+                            else
+                                val = val + ", " + dati[2];
+
+                            $(_this).parentsUntil('div.box-track').parent().first().find('div.feats').find('input').val(val);
+                        }
+                    })
+
+                })
+            })
+        })
+    }
+
+</script>
+
+
+<style>
+    .custom-file-upload {
+        border: 1px solid #ccc;
+        display: inline-block;
+        padding: 6px 12px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    .custom-file-upload:hover{
+        background: #e0e0e0;
+    }
+
+    input[type="file"] {
+        display: none;
+    }
+
+</style>

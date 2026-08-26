@@ -1,0 +1,222 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+
+<div id="contenuto" class="mb-6">
+        <section class="hero is-primary mb-6">
+            <div class="hero-body">
+                <div class="container has-text-centered">
+                    <div class="column is-half is-offset-one-quarter">
+                        <#if coll??>
+                            <h3 class="title has-text-white">I dischi nella collezione '${coll}'</h3>
+                        <#else>
+                            <h3 class="title has-text-white">Non hai dischi nella collezione '${coll}'</h3>
+                        </#if>
+                        <#if logininfo?? && idu??>
+                            <#if logininfo.userid == idu>
+                                <li class="button is-info"><a href="createDisco?into=${idcoll}">Crea un nuovo disco</a></li>
+                                <li id="adder" class="button is-info"><a>Aggiungi un disco</a></li>
+                            </#if>
+                        </#if>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <div id="window1">
+        <div class="container has-text-centered">
+        <#if disks??>
+            <#list disks as k, v>
+                <#if (k?index % 4) == 0>
+                    <div class="tile is-ancestor">
+                </#if>
+                <div class="tile is-parent">
+                    <article class="tile is-child box">
+                        <div class="card">
+                            <header class="card-header">
+                                <img onclick="window.open(this.src, '_blank');" title="Copertina" class="copertina" src="${v.copertina}" alt="df">
+                                <div style="flex-grow: 1;text-align: center !important; margin-top: 1.5%;">
+                                    <p style="font-size: medium" class="">${v.titolo}</p>
+                                </div>
+                                <img onclick="window.open(this.src, '_blank');" title="Retro" class="copertina" src="${v.retro}" alt="df">
+                            </header>
+                                <div class="card-content">
+                                    <div class="content">
+                                        <p>Hai:
+                                        ${v.quantita} copie!</p>
+                                        <br>
+                                        <p>Durata: ${v.durata} minuti</p>
+                                        <br>
+                                        <p>Genere: ${v.genere}</p>
+                                        <br>
+                                        <p>Anno di uscita: ${v.anno}</p>
+                                        <br>
+                                        <p>Prodotto da:<img onclick="window.open(this.src, '_blank');" title="Logo casa discografica" class="copertina-sm" src="${v.casalogo}"> ${v.casa}</p>
+                                        <br>
+                                        <p>Barcode: ${v.barcode}</p>
+                                        <br>
+                                        <p>Valore: ${v.valore}€</p>
+                                        <br>
+                                        <p>Commento: ${v.commento}</p>
+                                        <br>
+                                        <p>Stato di conservazione: ${v.stato}</p>
+                                        <br>
+                                    </div>
+                                </div>
+                                <footer class="card-footer">
+                                    <a href="traccelist?id=${v.id}" class="card-footer-item">Vedi tracce</a>
+                                    <a class="diskremover card-footer-item"><h6 hidden>${v.id}</h6>Elimina</a>
+                                </footer>
+                         </div>
+                    </article>
+                </div>
+                <#if k?counter % 4 == 0>
+                    </div>
+                </#if>
+            </#list>
+
+            <#else>
+                <p>Nessun disco presente!</p>
+            </#if>
+
+        </div>
+    </div>
+</div>
+
+<div id="window2">
+    <div class="container has-text-centered">
+        <div class="column is-half is-offset-one-quarter">
+            <form method="post" action="#" name="form1" id="mainform">
+                <div class="field">
+                    <p class="card-header-title">Aggiungi dischi alla tua collezione</p>
+                    <p class="card-header-title">Se non sono presenti dischi, creane uno nuovo</p>
+                </div>
+                <div class="field">
+                    <div class="card-table">
+                        <div class="content">
+                            <table class="table is-fullwidth">
+                                <thead>
+                                <tr>
+                                    <th >Titolo</th>
+                                    <th >Seleziona</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <#if fdisk??>
+                                    <#list fdisk as v>
+                                        <tr>
+                                            <td>${v.getDisco().getTitolo()}</td>
+                                            <td>
+                                                <input class="checkdisk" type="checkbox" value="${v.getKey()}">
+                                            </td>
+                                        </tr>
+                                    </#list>
+                                </#if>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+            <div class="field" style="margin-bottom: 10%; margin-top: 5%">
+                <a id="backer" class="button is-half is-warning">Indietro</a>
+                <a id="insert" class="button is-half is-success">Aggiungi</a>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<style>
+    .copertina {
+        height: 70px;
+        width: 70px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .copertina:hover{
+        cursor: pointer;
+    }
+
+    .copertina-sm {
+        border-radius: 50%;
+        margin-left: 20px;
+        height: 30px;
+        width: 30px;
+    }
+
+    .copertina-sm:hover{
+        cursor: pointer;
+    }
+</style>
+<script>
+    $(document).ready(function (){
+        $('#window2').css("display", "none");
+    })
+
+    $('#adder').on("click", function (){
+        $('#window1').css("display", "none");
+        $('#window2').css("display", "");
+    })
+
+    $('#backer').on("click", function (){
+        $('#window2').css("display", "none");
+        $('#window1').css("display", "");
+    })
+
+
+    $('#insert').on("click", function () {
+        let d = [];
+
+        $('.checkdisk').each(function() {
+            if ($(this).is(':checked')) {
+                d.push($(this).val());
+            }
+        })
+
+        let r;
+        if ((r = window.location.toString().split('?')).length > 1){
+           r = r[1].split('=')[1];
+        }
+
+        $.ajax({
+            url: 'AJAXHandler',
+            method: 'POST',
+            data: {
+                _type_ : "ADD",
+                ids: d.toString(),
+                idc: r
+            }
+        }).done(function (response) {
+            window.location.href = "collectionslist";
+        });
+    })
+
+
+    $('.diskremover').each(function () {
+        $(this).on("click", function () {
+            let r;
+            if ((r = window.location.toString().split('?')).length > 1){
+                r = r[1].split('=')[1];
+            }
+
+            let _this = this;
+
+            $.ajax({
+                url: 'AJAXHandler',
+                method: 'POST',
+                data: {
+                    _type_ : "DROP-DISK",
+                    ids: $(_this).children('h6').text(),
+                    idc: r
+                }
+            }).done(function (response) {
+                window.location.href = "collectionslist";
+            });
+
+        })
+    })
+
+
+</script>

@@ -1,0 +1,123 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+
+<div id="contenuto">
+<section class="hero is-primary">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <div class="column is-half is-offset-one-quarter">
+                <#if utente??>
+                <h3 class="title has-text-white">Il profilo di: ${utente.getUsername()}</h3>
+                </#if>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="section" id="about">
+    <div class="columns has-same-height is-gapless">
+
+
+        <div style="margin-left: 10px" class="column">
+            <!-- Skills -->
+            <div class="card">
+                <div class="card-content skills-content">
+                    <div class="columns">
+                        <div class="column">
+                            <h3 class="title is-4">Chi &egrave;</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="content">
+                        <article class="media">
+                            <div class="media-content">
+                                <div class="content">
+                                    <img class="profilepic" src="${utente.getPic()}" alt="Profile pic">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="media">
+                            <div class="media-content">
+                                <div class="content">
+                                    <p>NOME</p>
+                                        <p> ${utente.getNome()} </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="media">
+                            <div class="media-content">
+                                <div class="content">
+                                    <p>COGNOME</p>
+                                        <p> ${utente.getCognome()} </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="media">
+                            <div class="media-content">
+                                <div class="content">
+                                    <p>EMAIL</p>
+                                        <p> ${utente.getEmail()} </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="media">
+                            <div class="media-content">
+                                <div class="content">
+                                    <p>USERNAME</p>
+                                        <p> ${utente.getUsername()} </p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<section class="section" id="">
+    <div class="columns has-same-height is-gapless">
+
+        <div class="column">
+            <!-- Profile -->
+            <div class="card">
+                <div class="card-content">
+                    <h3 class="title is-4">Le sue collezioni</h3>
+                    <div class="content">
+                        <table class="table-profile">
+                            <tbody>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Data di creazione</th>
+                                <th>tipo</th>
+                            </tr>
+                            <#if profilecoll??>
+                            <#list profilecoll as k, v>
+                            <tr>
+                                <td>
+                                    <a href="dischilist?id=${v.key}">
+                                        ${v.nome}
+                                    </a>
+                                </td>
+                                <td> ${v.data} </td>
+                                <td> ${v.tipo} </td>
+                            </tr>
+                            </#list>
+                        </#if>
+                        </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+</div>

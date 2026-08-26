@@ -1,0 +1,127 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+
+
+<div id="contenuto">
+    <section class="hero is-primary mb-6">
+        <div class="hero-body">
+            <div class="container has-text-centered">
+                <div class="column is-half is-offset-one-quarter">
+                    <h3 class="title has-text-white">Informazioni artista</h3>
+            </div>
+        </div>
+    </section>
+
+    <div class="container has-text-centered">
+        <div class="columns is-vcentered">
+            <div class="column is-5">
+<!--                info artista                -->
+
+
+                <div class="card-content skills-content">
+                    <div class="content">
+                        <article class="media">
+                            <div class="media-content">
+                                <div class="content">
+                                    <p>NOME D'ARTE</p>
+                                    <p> ${artista.getNomearte()} </p>
+                            </div>
+                    </div>
+                    </article>
+                    <#if artista.getNome??>
+                        <article class="media">
+                            <div class="media-content">
+                                <div class="content">
+                                    <p>NOME</p>
+                                    <p> ${artista.getNome()} </p>
+                                </div>
+                            </div>
+                        </article>
+                    </#if>
+
+                    <#if artista.getCognome??>
+                        <article class="media">
+                            <div class="media-content">
+                                <div class="content">
+                                    <p>NOME</p>
+                                    <p> ${artista.getCognome()} </p>
+                                </div>
+                            </div>
+                        </article>
+                    </#if>
+
+                    <article class="media">
+                        <div class="media-content">
+                            <div class="content">
+                                <p>GENERE</p>
+                                <p> ${artista.getGenere()} </p>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <#if artista.getMusicista??>
+                    <article class="media">
+                        <div class="media-content">
+                            <div class="content">
+                                <p>MEMBRI</p>
+                                <#list artista.getMusicista() as musicista>
+                                <div class="media-content">
+                                    <div class="content">
+                                        <p>${musicista.getNomearte()}, Ruolo: ${musicista.getRuolo()}</p>
+                                    </div>
+                                </div>
+                                </#list>
+
+                            </div>
+                        </div>
+                    </article>
+            </#if>
+                </div>
+                </div>
+
+
+
+
+            </div>
+            <div class="column is-6 is-offset-1">
+
+                    <div class="card-content">
+                        <h3 class="title is-4">Dischi</h3>
+                        <div class="content">
+                            <table class="table-profile">
+                                <tbody>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Genere</th>
+                                    <th>Durata</th>
+                                    <th>Barcode</th>
+                                    <th>Anno</th>
+                                </tr>
+                                <#if dischi??>
+                                <#list dischi as disco>
+                                <tr>
+                                    <td>
+                                        <a href="disco?id_disco=${disco.getKey()}">
+                                            ${disco.getTitolo()}
+                                        </a>
+                                    </td>
+                                    <td> ${disco.getGenere()} </td>
+                                    <td> ${disco.getDurataString()} </td>
+                                    <td> ${disco.getBarcode()} </td>
+                                    <td> ${disco.getAnno()} </td>
+                                </tr>
+                                </#list>
+                            </#if>
+                            </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="container has-text-centered">
+
+    </div>

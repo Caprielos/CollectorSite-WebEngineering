@@ -1,0 +1,151 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+
+<div id="contenuto" class="mb-6">
+    <section class="hero is-primary mb-6">
+      <div class="hero-body">
+          <div class="container has-text-centered">
+              <div class="column is-half is-offset-one-quarter">
+                  <h3 class="title has-text-white">Info sul disco</h3>
+              </div>
+          </div>
+      </div>
+    </section>
+        <div class="container has-text-centered">
+
+            <nav class="panel">
+                <p class="panel-heading">
+                    ${disco.getTitolo()}
+                </p>
+
+                <p class="panel-tabs">
+                    <a>Artista: ${disco.getArtist().getNomearte()}</a>
+
+                    <a> Genere: ${disco.getGenere()}</a>
+
+                    <a>Durata: ${disco.getDurata()} min</a>
+
+                    <a> Anno: ${disco.getAnno()}</a>
+
+                    <a> Casa Discografica: ${disco.getCasaDiscografica().getNome()}</a>
+
+                    <a> Barcode: ${disco.getBarcode()}</a>
+
+                </p>
+                <#if tracce??>
+                    <#list tracce as traccia>
+                        <div class="level-item has-text-centered">
+                            <a class="panel-block">
+
+                                <span class="panel-icon">
+                                 <i class="fa-solid fa-compact-disc" aria-hidden="true"></i>
+                                </span>
+                                Titolo: ${traccia.getTitolo()}
+                                <#if traccia.getArtisti()?has_content>
+                                (ft. &nbsp;
+                                    <#list traccia.getArtisti() as artista>
+                                        ${artista.getNomearte()}
+                                    </#list>
+                                )
+                                </#if>
+                                , Durata: ${traccia.getDurataString()}
+                            </a>
+                        </div>
+                    </#list>
+                <#else>
+
+                    <div class="level-item has-text-centered">
+                        <a class="panel-block">
+                            Nessuna traccia trovata
+                        </a>
+                    </div>
+
+                        </#if>
+            <div class="level-item has-text-centered mt-2 mb-6">
+                <div class="panel-block">
+
+                        <figure class="image is-128x128">
+                            COPERTINA
+                            <img src="${disco.getCopertina()}"  id="modal_copertina">
+                        </figure> &nbsp;
+                        <figure class="image is-128x128">
+                            RETRO
+                            <img src="${disco.getRetro()}" id="modal_retro">
+                        </figure> &nbsp;
+                        <figure class="image is-128x128">
+                            LIBRETTO
+                            <img src="${disco.getRetro()}">
+                        </figure>
+                </div>
+            </div>
+
+            <div class="level-item has-text-centered mt-2 mb-6">
+                <div class="panel-block">
+                </div>
+            </div>
+        </nav>
+    </div>
+</div>
+
+
+<div class="modal" id="modal_c">
+    <div class="modal-background"></div>
+    <div class="modal-content">
+        <p class="image is-4by3">
+            <img src="${disco.getCopertina()}">
+        </p>
+    </div>
+    <button class="modal-close is-large" aria-label="close"></button>
+</div>
+
+<div class="modal" id="modal_r">
+    <div class="modal-background"></div>
+    <div class="modal-content">
+        <p class="image is-4by3">
+            <img src="${disco.getRetro()}">
+        </p>
+    </div>
+    <button class="modal-close is-large" aria-label="close"></button>
+</div>
+
+
+
+
+<style>
+  .copertina {
+    height: 70px;
+    width: auto;
+  }
+  .copertina-sm {
+    border-radius: 50%;
+    margin-left: 20px;
+    height: 30px;
+    width: 30px;
+  }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+
+
+        $("#modal_copertina").on('click', function (){
+            $('#modal_c').addClass('is-active')
+        })
+
+
+        $('#modal_c').children().on('click', function (){
+            $('#modal_c').removeClass('is-active')
+        });
+
+        $("#modal_retro").on('click', function (){
+            $('#modal_r').addClass('is-active')
+        })
+
+
+        $('#modal_r').children().on('click', function (){
+            $('#modal_r').removeClass('is-active')
+        });
+
+    });
+</script>

@@ -1,0 +1,82 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+
+
+<div id="contenuto">
+    <section class="hero is-primary mb-6">
+        <div class="hero-body">
+            <div class="container has-text-centered">
+                <div class="column is-half is-offset-one-quarter">
+                    <h3 class="title has-text-white">Le tue collezioni</h3>
+                    <li class="button is-info"><a href="createCollections">Crea collezione</a></li>
+                    <li class="button is-info"><a href="statistiche">Vedi Statistiche</a></li>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container has-text-centered">
+        <#if profilecoll??>
+            <#list profilecoll as k, v>
+                <#if (k?index % 4) == 0>
+                    <div class="tile is-ancestor">
+                </#if>
+                <div class="tile is-parent">
+                    <article class="tile is-child box">
+                        <div class="card">
+                            <header class="card-header">
+                                <p class="card-header-title">${v.nome}</p>
+                                <button class="card-header-icon" aria-label="more options">
+                                    <span class="icon">
+                                        <i class="fas fa-angle-down" aria-hidden="true"></i>
+                                    </span>
+                                </button>
+                            </header>
+                            <div class="card-content">
+                                <div class="content">
+                                    Questa collezione è composta da:
+                                    ${v.count} dischi!
+                                        <br>
+                                    <p>Tipologia: ${v.tipo}</p>
+                                    <br>
+                                    <time>Data di creazione: ${v.data}</time>
+                                </div>
+                            </div>
+                            <footer class="card-footer">
+                                <a href="dischilist?id=${v.id}" class="card-footer-item">Guarda</a>
+                                <a class="deletec card-footer-item"><h6 hidden>${v.id}</h6>Elimina</a>
+                            </footer>
+                        </div>
+                    </article>
+                </div>
+                <#if k?counter % 4 == 0>
+                    </div>
+                </#if>
+            </#list>
+        </#if>
+    </div>
+</div>
+
+<script>
+
+    $('.deletec').each(function (){
+
+        $(this).on("click", function () {
+            let _id = $(this).children('h6').text();
+            let _this = this;
+
+            $.ajax({
+                url: 'AJAXHandler',
+                method: 'GET',
+                data: {
+                    _type_ : "DELETE",
+                    id : _id
+                }
+            }).done(function (response) {
+                $(_this).parents('div.tile.is-parent').remove();
+            });
+        });
+    })
+
+
+</script>

@@ -1,0 +1,290 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+
+<style>
+    table.scroll {
+        /* width: 100%; */ /* Optional */
+        /* border-collapse: collapse; */
+        border-spacing: 0;
+        /* border: 2px solid black; */
+    }
+
+    table.scroll tbody,
+    table.scroll thead { display: block; }
+
+    thead tr th {
+        height: 30px;
+        line-height: 30px;
+        /* text-align: left; */
+    }
+
+    table.scroll tbody {
+        height: 150px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    tbody { border-top: 2px solid black; }
+
+    tbody td, thead th {
+        /* width: 20%; */ /* Optional */
+        border-right: 1px solid black;
+        /* white-space: nowrap; */
+    }
+
+    tbody td:last-child, thead th:last-child {
+        border-right: none;
+    }
+</style>
+
+<script>
+    // Change the selector if needed
+    var $table = $('table.scroll'),
+        $bodyCells = $table.find('tbody tr:first').children(),
+        colWidth;
+
+    // Adjust the width of thead cells when window resizes
+    $(window).resize(function() {
+        // Get the tbody columns width array
+        colWidth = $bodyCells.map(function() {
+            return $(this).width();
+        }).get();
+
+        // Set the width of thead columns
+        $table.find('thead tr').children().each(function(i, v) {
+            $(v).width(colWidth[i]);
+        });
+    }).resize(); // Trigger resize handler
+</script>
+
+<style>
+    .public{
+        width: 25px;
+        height: auto;
+    }
+
+    .fl {
+        float: left !important;
+    }
+</style>
+
+<section class="hero is-primary mb-6">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <div class="column is-half is-offset-one-quarter">
+                <h3 class="title has-text-white">Crea una nuova collezione</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container has-text-centered">
+    <div class="column is-half is-offset-one-quarter">
+        <form method="post" action="#" name="form1" id="mainform">
+
+            <div id="step1">
+                <div class="field">
+                    <label class="label">Nome Collezione</label>
+                    <div class="control">
+                        <input class="input" id="nome" type="text" placeholder="Inserire qui">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="pub">Pubblica
+                        <input id="pub" class="public" name="ciao" type="checkbox">
+                    </label>
+                    <div>
+                        <p>Per default una collezione è impostata a 'Privata'</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step2" hidden>
+                <div class="field">
+                    <p class="card-header-title">Aggiungi dischi alla tua collezione</p>
+                    <p class="card-header-title">Se non sono presenti dischi, andare avanti</p>
+                </div>
+                <div class="field">
+                    <div class="card-table">
+                        <div class="content">
+                            <table class="table is-fullwidth">
+                                <thead>
+                                    <tr>
+                                        <th >Titolo</th>
+                                        <th >Seleziona</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <#if fdisk??>
+                                        <#list fdisk as v>
+                                            <tr>
+                                                <td>${v.getDisco().getTitolo()}</td>
+                                                <td>
+                                                    <input class="checkdisk" type="checkbox" value="${v.getKey()}">
+                                                </td>
+                                            </tr>
+                                        </#list>
+                                    </#if>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="step3" hidden>
+                <div class="field">
+                    <p>Lasciare vuoto se non si intende condividere</p>
+                </div>
+                <div class="field">
+                    <label class="label">Vuoi condividere la tua collezione?</label>
+                    <label class="label">Inserisci il numero di utenti</label>
+                    <div class="control">
+                        <input class="input" type="text" onkeyup="aggiungiFieldArtista(this)"/>
+                    </div>
+                    <span id='box_righe'></span>
+                </div>
+            </div>
+
+            <div class="field" style="margin-bottom: 10%; margin-top: 5%">
+                <a  id="backer" class="button is-half is-warning">Indietro</a>
+                <a id="switcher" class="button is-half is-success">Avanti</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#backer').css("display", "none");
+    })
+
+
+    function getStatus() {
+        if ($('#step1').prop("hidden") === false){
+            $('#backer').css("display", "");
+            $('#step1').prop("hidden", true)
+            $('#step2').prop("hidden", false)
+            $('#step3').prop("hidden", true)
+            if ($('#pub').is(':checked'))
+                $('#switcher').text("Procedi");
+
+        } else if (!$('#pub').is(':checked') && $('#step2').prop("hidden") === false){
+            $('#backer').css("display", "");
+            $('#step1').prop("hidden", true)
+            $('#step2').prop("hidden", true)
+            $('#step3').prop("hidden", false)
+            $('#switcher').text("Procedi");
+        }
+    }
+
+
+    $('#switcher').on("click", function ()
+    {
+
+        if ($('#switcher').text() === 'Procedi')
+        {
+            let n = $('#nome').val();
+            let c = $('#pub').is(':checked');
+            let d = [];
+            let a = [];
+
+
+            $('.checkdisk').each(function() {
+                if ($(this).is(':checked')) {
+                    d.push($(this).val());
+                }
+            })
+
+            if (!c){
+                $('.usern').each(function () {
+                    a.push($(this).val());
+                })
+            }
+
+            $.ajax({
+                url: 'AJAXHandler',
+                method: 'POST',
+                data: {
+                    _type_ : "POST",
+                    nome: n,
+                    tipo: c,
+                    ids: d.toString(),
+                    uname: a.toString()
+                }
+            }).done(function (response) {
+                window.location.href = "collectionslist";
+            });
+
+
+        }
+
+        getStatus();
+    })
+
+    $('#backer').on("click", function ()
+    {
+        if ($('#step3').prop("hidden") === false){
+            $('#step1').prop("hidden", true)
+            $('#step2').prop("hidden", false)
+            $('#step3').prop("hidden", true)
+
+        } else if ($('#step2').prop("hidden") === false){
+            $('#step1').prop("hidden", false)
+            $('#step2').prop("hidden", true)
+            $('#step3').prop("hidden", true)
+            $('#backer').css("display", "none");
+
+        }
+
+        $('#switcher').text("Avanti");
+    })
+
+
+
+
+
+
+
+
+
+    $('#checkbox-container .label').click(function () {
+        checkedState = $(this).attr('checked');
+        $(this).parent('div').children('.checkbox:checked').each(function () {
+            $(this).attr('checked', false);
+        });
+        $(this).attr('checked', checkedState);
+    });
+
+    function aggiungiFieldArtista(n_righe) {
+        var numero_righe = n_righe.value;
+        var box = document.getElementById('box_righe');
+        if (isNaN(numero_righe) == true) {
+            box.innerHTML = '';
+        } else {
+            var righe = "";
+            // Inserisco una riga ad ogni ciclo
+            for (i = 0; i < numero_righe; i++) {
+                righe = righe + "" +
+                    "<div>" +
+                    "       <div class=\"field\" style=\"margin-top: 3%\">" +
+                    "           <label style=\"float: left;\">Utente " +(i+1)+ " </label>" +
+                    "           <div class=\"control\"></div>" +
+                    "       </div>" +
+                    "        <div class=\"field\">\n" +
+                    "            <label class=\"label\">Username</label>\n" +
+                    "            <div class=\"control\">\n" +
+                    "                <input class=\"input usern\" style=\"\" type=\"text\" placeholder=\"Username\">\n" +
+                    "            </div>\n" +
+                    "        </div>\n" +
+                    "    </div>";
+            }
+            // Aggiorno il contenuto del box che conterr� gli elementi aggiunti
+            box.innerHTML = righe;
+        }
+    }
+
+</script>

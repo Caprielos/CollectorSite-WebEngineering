@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/collectorsite">
+    <!-- Configurazione locale di esempio: sostituire username e password se necessario. -->
+    <Resource auth="Container" driverClassName="com.mysql.cj.jdbc.Driver"
+              maxActive="10" maxIdle="5" maxWait="10000" name="jdbc/collectorsite"
+              password="" type="javax.sql.DataSource"
+              url="jdbc:mysql://localhost/collectorsite?serverTimezone=UTC"
+              username="root"/>
+</Context>

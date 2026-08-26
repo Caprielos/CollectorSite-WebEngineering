@@ -1,0 +1,103 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+
+<section>
+    <div id="contenuto">
+        <!-- Messaggio per chi non è loggato -->
+        <#if !logininfo??>
+        <div class="notification is-primary is-light">
+            <strong>PER MAGGIORI FUNZIONALIT&Agrave; PER FAVORE <a href="login?referrer=${thispageurl?url}"> ACCEDI </a></strong>
+        </div>
+    </#if>
+
+    <div class="container is-fluid mt-6">
+        <!-- Nav tabs -->
+        <input class="fakebtn" type="radio" id="pic" name="nav-tab" checked>
+        <#if logininfo??>
+        <input class="fakebtn" type="radio" id="music" name="nav-tab">
+    </#if>
+
+    <div class="tabs is-toggle is-toggle-rounded">
+        <ul>
+            <li class="is-active"><label for="pic"><a>Pubbliche</a></label></li>
+            <#if logininfo??>
+            <li class=""><label for="music"><a>Condivise con me</a></label></li>
+        </#if>
+        </ul>
+    </div>
+
+    <!-- Tab panes -->
+    <div class="tab-content">
+        <div class="tab-pane content-pic">
+            <#if freshes??>
+            <#list freshes as k, v>
+            <div class="column">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="media">
+                            <div class="media-left">
+                                <figure class="image is-48x48">
+                                    <img src="${v.pic}" alt="profile pic" >
+                                </figure>
+                            </div>
+                            <div class="media-content">
+                                <p class="title is-4">${v.nomeu}</p>
+                                <p class="subtitle is-6">@${v.uname}</p>
+                            </div>
+                        </div>
+
+                        <div class="content">
+                            Ha creato una nuova collezione:
+                            <a href="dischilist?id=${v.id}">${v.cname}!</a>
+                            <br>
+                            <time>Data di creazione: ${v.data}</time>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </#list>
+    </#if>
+    </div>
+
+    <#if logininfo??>
+    <div class="tab-pane content-music">
+        <#if shared??>
+        <#list shared as k, v>
+        <div class="column">
+            <div class="card">
+                <div class="card-content">
+                    <div class="media">
+                        <div class="media-left">
+                            <figure class="image is-48x48">
+                                <img src="${v.pic}" alt="Placeholder image">
+                            </figure>
+                        </div>
+                        <div class="media-content">
+                            <p class="title is-4">${v.nomeu}</p>
+                            <p class="subtitle is-6">@${v.uname}</p>
+                        </div>
+                    </div>
+
+                    <div class="content">
+                        Ha condiviso una collezione con te:
+                        <a href="dischilist?id=${v.id}">${v.cname}!</a>
+                        <br>
+                        <time>Data di creazione: ${v.data}</time>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </#list>
+
+            <#else>
+            <p class="title is-4">Non hai ancora collezioni condivise con te</p>
+
+        </#if>
+
+</div>
+</#if>
+</div>
+</div>
+    </div>
+
+</section>

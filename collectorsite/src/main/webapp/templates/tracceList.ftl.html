@@ -1,0 +1,78 @@
+<link rel="stylesheet" href="style/bulma.css">
+<link rel="stylesheet" href="style/mystyle.css">
+
+<div id="contenuto">
+<section class="hero is-primary mb-6">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <div class="column is-half is-offset-one-quarter">
+                <#if diskname??>
+                <h3 class="title has-text-white">Le tracce del disco '${diskname}'</h3>
+            </#if>
+        </div>
+    </div>
+    </div>
+</section>
+
+<div class="container has-text-centered">
+    <#if tracks??>
+    <#list tracks as k, v>
+    <#if (k?index % 4) == 0>
+    <div class="tile is-ancestor">
+    </#if>
+    <div class="tile is-parent">
+        <article class="tile is-child box">
+            <div class="card">
+                <header class="card-header">
+                    <p class="card-header-title">${v.pos}. ${v.titolo}</p>
+                    <button class="card-header-icon" aria-label="more options">
+                                        <span class="icon">
+                                            <i class="fas fa-angle-down" aria-hidden="true"></i>
+                                        </span>
+                    </button>
+                </header>
+                <div class="card-content">
+                    <div class="content">
+                        <p>Durata: ${v.durata} minuti</p>
+                        <p>Genere: ${v.genere}</p>
+                        <br>
+                        <div class="artista">Artisti:
+                            <br>
+                            <#list v.artist as v1>
+                                <p class="atype">${v1.getRuolo()}:</p><p class="fw-500"> ${v1.getNomearte()}, ${v1.getNome()} ${v1.getCognome()}</p>
+                            </#list>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+    <#if k?counter % 4 == 0>
+</div>
+</#if>
+</#list>
+
+<#else>
+<p>Nessun traccia presente!</p>
+</#if>
+
+</div>
+</div>
+
+<style>
+
+    .artista{
+        text-align: left;
+    }
+
+    .fw-500{
+        margin-left: 2em;
+        margin-bottom: 0 !important;
+        font-weight: 500;
+    }
+
+    .atype{
+        margin-bottom: 0 !important;
+        margin-left: 1em;
+    }
+</style>
